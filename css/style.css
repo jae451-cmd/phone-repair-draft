@@ -1855,3 +1855,30 @@ input:focus-visible {
   line-height: 1.7;
   word-break: keep-all;
 }
+
+/* 줄바꿈 규칙: 단어·의미 단위가 중간에서 끊기지 않게 */
+body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.phrase {
+  display: inline-block;
+}
+
+h1, h2, h3,
+.price-card__sub,
+.promise__desc,
+.info-card__cta {
+  text-wrap: balance;
+}
+
+p, li, dd {
+  text-wrap: pretty;
+}
+
+@media (max-width: 374px) {
+  .price-card.is-featured .price-card__price {
+    font-size: 26px;
+  }
+}

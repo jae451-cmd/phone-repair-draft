@@ -7,6 +7,8 @@
   const won = (n) => n.toLocaleString("ko-KR") + "원";
   const man = (n) => (n % 10000 === 0 ? n / 10000 + "만원" : won(n));
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+  // 줄바꿈은 의미 단위에서만: 쉼표 뒤·괄호 앞에서 끊고, 한 덩어리는 같이 내려가게
+  const phrases = (t) => String(t).split(/(?<=,)\s+|\s+(?=\()/).map((x) => `<span class="phrase">${esc(x)}</span>`).join(" ");
   const photo = (m, cls) => m.img ? `<img class="${cls}" src="assets/phones/${m.img}.webp" alt="" loading="lazy" decoding="async">` : "";
   const deviceOf = (id) => DEVICES.find((d) => d.id === id);
   const priceOf = (m, key) => (m && m.p && typeof m.p[key] === "number" ? m.p[key] : null);
@@ -222,7 +224,7 @@
     const s = D.shop;
     document.querySelectorAll('[data-bind="shop-name"]').forEach((el) => (el.textContent = s.name));
     document.querySelectorAll('[data-bind="shop-meta"]').forEach((el) => {
-      el.innerHTML = [s.hours, s.address].filter(Boolean).map(esc).join("<br>"); // 영업시간 / 주소 두 줄
+      el.innerHTML = [s.hours, s.address].filter(Boolean).map(phrases).join("<br>"); // 영업시간 / 주소 두 줄
     });
     const draft = document.querySelector('[data-bind="draft"]');
     if (D.draft && draft) draft.hidden = false;
@@ -250,13 +252,13 @@
     const s = D.shop, el = $("visit-info"); if (!el) return;
     const row = (k, v) => `<div class="visit__row"><dt>${k}</dt><dd>${v}</dd></div>`;
     el.innerHTML = [
-      ["주소", s.address && esc(s.address)],
+      ["주소", s.address && phrases(s.address)],
       ["영업시간", s.hours && s.hours.split(" · ").map(esc).join("<br>")],
       ["전화", s.phone && `<a href="tel:${s.phone.replace(/[^0-9+]/g, "")}">${esc(s.phone)}</a>`],
       ["카톡 ID", s.kakaoId && `${esc(s.kakaoId)} <button type="button" class="visit__copy" data-copy-kakao>복사</button>`],
     ].filter((r) => r[1]).map(([k, v]) => row(k, v)).join("");
     const pk = $("visit-parking");
-    if (pk) { pk.innerHTML = (s.parking || []).map(([k, v]) => row(esc(k), esc(v))).join(""); pk.closest(".visit__parking").hidden = !(s.parking || []).length; }
+    if (pk) { pk.innerHTML = (s.parking || []).map(([k, v]) => row(esc(k), phrases(v))).join(""); pk.closest(".visit__parking").hidden = !(s.parking || []).length; }
     const frame = $("visit-frame");
     if (frame) {
       if (s.mapPoint) frame.src = "https://maps.google.com/maps?q=" + encodeURIComponent(s.mapPoint) + "&z=17&hl=ko&output=embed";
