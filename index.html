@@ -146,14 +146,18 @@
     <section class="visit" id="visit" aria-labelledby="visit-title">
       <div class="wrap wrap--board">
         <div class="visit__card">
-          <div class="visit__head">
-            <h2 class="visit__title" id="visit-title">오시는 길 · 주차 안내</h2>
-            <a class="visit__map" id="visit-map" href="#" target="_blank" rel="noopener">네이버 지도로 보기 →</a>
+          <h2 class="visit__title" id="visit-title">오시는 길 · 주차 안내</h2>
+          <div class="visit__map-box">
+            <iframe class="visit__frame" id="visit-frame" title="매장 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
-          <dl class="visit__info" id="visit-info"></dl>
+          <div class="visit__links">
+            <a class="visit__link visit__link--naver" id="visit-map" href="#" target="_blank" rel="noopener">네이버 지도에서 보기</a>
+            <a class="visit__link visit__link--kakao" id="visit-kakaomap" href="#" target="_blank" rel="noopener">카카오맵으로 보기</a>
+          </div>
+          <dl class="visit__table" id="visit-info"></dl>
           <div class="visit__parking">
-            <p class="visit__label">🚗 주차</p>
-            <ul class="visit__list" id="visit-parking"></ul>
+            <p class="visit__label">주차 안내</p>
+            <dl class="visit__table" id="visit-parking"></dl>
           </div>
           <p class="visit__extras" id="visit-extras" hidden></p>
         </div>

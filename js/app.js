@@ -222,7 +222,7 @@
     const s = D.shop;
     document.querySelectorAll('[data-bind="shop-name"]').forEach((el) => (el.textContent = s.name));
     document.querySelectorAll('[data-bind="shop-meta"]').forEach((el) => {
-      el.textContent = [s.hours, s.address].filter(Boolean).join(" · ");
+      el.innerHTML = [s.hours, s.address].filter(Boolean).map(esc).join("<br>"); // 영업시간 / 주소 두 줄
     });
     const draft = document.querySelector('[data-bind="draft"]');
     if (D.draft && draft) draft.hidden = false;
@@ -248,17 +248,24 @@
   // ---------- 오시는 길 · 주차 ----------
   function renderVisit() {
     const s = D.shop, el = $("visit-info"); if (!el) return;
-    const rows = [
-      ["주소", s.address],
-      ["영업시간", s.hours],
-      ["전화", s.phone && `<a href="tel:${s.phone.replace(/[^0-9+]/g, "")}">${esc(s.phone)}</a>`, true],
-      ["카톡 ID", s.kakaoId && `${esc(s.kakaoId)} <button type="button" class="visit__copy" data-copy-kakao>복사</button>`, true],
-    ].filter((r) => r[1]);
-    el.innerHTML = rows.map(([k, v, raw]) => `<div class="visit__row"><dt>${k}</dt><dd>${raw ? v : esc(v)}</dd></div>`).join("");
+    const row = (k, v) => `<div class="visit__row"><dt>${k}</dt><dd>${v}</dd></div>`;
+    el.innerHTML = [
+      ["주소", s.address && esc(s.address)],
+      ["영업시간", s.hours && s.hours.split(" · ").map(esc).join("<br>")],
+      ["전화", s.phone && `<a href="tel:${s.phone.replace(/[^0-9+]/g, "")}">${esc(s.phone)}</a>`],
+      ["카톡 ID", s.kakaoId && `${esc(s.kakaoId)} <button type="button" class="visit__copy" data-copy-kakao>복사</button>`],
+    ].filter((r) => r[1]).map(([k, v]) => row(k, v)).join("");
     const pk = $("visit-parking");
-    if (pk) { pk.innerHTML = (s.parking || []).map((p) => `<li>${esc(p)}</li>`).join(""); pk.closest(".visit__parking").hidden = !(s.parking || []).length; }
+    if (pk) { pk.innerHTML = (s.parking || []).map(([k, v]) => row(esc(k), esc(v))).join(""); pk.closest(".visit__parking").hidden = !(s.parking || []).length; }
+    const frame = $("visit-frame");
+    if (frame) {
+      if (s.mapPoint) frame.src = "https://maps.google.com/maps?q=" + encodeURIComponent(s.mapPoint) + "&z=17&hl=ko&output=embed";
+      else frame.parentElement.hidden = true;
+    }
     const map = $("visit-map");
     if (map) { if (s.mapQuery) map.href = "https://map.naver.com/p/search/" + encodeURIComponent(s.mapQuery); else map.hidden = true; }
+    const km = $("visit-kakaomap");
+    if (km) { if (s.mapPoint) km.href = "https://map.kakao.com/link/map/" + encodeURIComponent(s.name) + "," + s.mapPoint; else km.hidden = true; }
     const ex = $("visit-extras"); if (ex) { ex.textContent = s.extras || ""; ex.hidden = !s.extras; }
   }
 
