@@ -35,14 +35,14 @@ window.REPAIR_BOARDS = [
     title: "<em>갤럭시 · 아이패드</em> 수리 단가표",
     tabs: [
       {
-        id: "ipad", label: "아이패드", sub: "정품 액정, 배터리, 기타 부품, 메인보드",
-        device: "ipad", items: ["lcd", "battery", "etc", "mainboard"], card: ["lcd", "battery"],
-        note: "아이패드는 부품을 주문한 뒤 수리해요. 기종을 알려주시면 부품 도착 일정과 금액을 함께 안내해 드려요.",
-      },
-      {
         id: "galaxy", label: "갤럭시", sub: "정품·호환성 액정, 배터리, 후면 유리",
         device: "galaxy", items: ["lcd", "lcdCompat", "battery", "backglass"], card: ["lcd", "battery"],
         note: "유리만 깨지고 화면은 멀쩡하다면 액정 통째 교체 대신 유리 복원으로 60~80% 저렴하게 고칠 수 있어요 (매장 안내 기준). 가능한지 전화·문자로 먼저 물어봐 주세요.",
+      },
+      {
+        id: "ipad", label: "아이패드", sub: "정품 액정, 배터리, 기타 부품, 메인보드",
+        device: "ipad", items: ["lcd", "battery", "etc", "mainboard"], card: ["lcd", "battery"],
+        note: "아이패드는 부품을 주문한 뒤 수리해요. 기종을 알려주시면 부품 도착 일정과 금액을 함께 안내해 드려요.",
       },
       {
         id: "data", label: "데이터 복원", sub: "아이폰 · 갤럭시 · 아이패드 전 모델",
