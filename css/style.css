@@ -1707,110 +1707,121 @@ input:focus-visible {
   color: var(--device-accent);
 }
 
-/* 첫 화면 기기 바로가기 버튼 */
+/* 첫 화면 기기 바로가기 — 흰 카드 한 장에 작은 버튼 4칸 */
 .picker {
-  margin-top: 15px;
+  margin-top: 16px;
 }
 
 .picker__title {
   margin: 0 0 8px;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 800;
-  color: var(--ink);
+  color: var(--muted);
 }
 
 .picker__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 7px;
+  padding: 6px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(60, 35, 25, 0.05), 0 8px 22px rgba(60, 35, 25, 0.08);
 }
 
 .picker__btn {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
-  gap: 6px;
-  padding: 10px 4px 9px;
-  border-radius: 15px;
-  border: 2px solid var(--coral-line);
-  background: #ffffff;
+  gap: 4px;
+  padding: 7px 2px 6px;
+  border-radius: 11px;
   color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 15px;
-  line-height: 1.2;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   white-space: nowrap;
   text-decoration: none;
-  box-shadow: var(--shadow-card);
-  transition: transform 0.14s ease, border-color 0.14s ease;
+  transition: background-color 0.14s ease;
 }
 
-.picker__btn:hover {
-  border-color: var(--coral);
-  transform: translateY(-2px);
+.picker__btn {
+  position: relative;
+}
+
+.picker__btn + .picker__btn::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 1px;
+  background: var(--line);
+}
+
+.picker__btn:hover,
+.picker__btn:active {
+  background: var(--bg-soft);
 }
 
 .picker__btn img,
 .picker__icon {
-  width: 56px;
-  height: 56px;
+  width: 44px;
+  height: 38px;
   object-fit: contain;
+}
+
+.picker__btn img {
+  transform: scale(1.18);
 }
 
 .picker__icon {
   display: grid;
   place-items: center;
-  font-size: 34px;
+  color: var(--ink);
 }
 
-/* 매장 장점 3칸 — 강조 카드 */
+.picker__icon svg {
+  width: 27px;
+  height: 27px;
+  stroke-width: 1.5;
+}
+
+/* 매장 장점 3가지 — 얇은 진한 띠 */
 .points {
   list-style: none;
-  margin: 10px 0 0;
-  padding: 0;
+  margin: 9px 0 0;
+  padding: 10px 4px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 7px;
+  border-radius: 12px;
+  background: var(--ink);
+  text-align: center;
 }
 
 .point {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 10px 4px 11px;
-  border-radius: 15px;
-  border: 1.5px solid;
+  gap: 1px;
 }
 
-.point__icon {
-  font-size: 20px;
-  line-height: 1.2;
-}
-
-.point__top {
-  margin-top: 3px;
-  font-size: 11.5px;
-  font-weight: 800;
-  color: var(--ink-2);
-  white-space: nowrap;
-  letter-spacing: -0.03em;
+.point + .point {
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .point__main {
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 1.25;
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #ecd3a0;
   white-space: nowrap;
 }
 
-.point--coral { background: var(--coral-soft); border-color: var(--coral-line); }
-.point--coral .point__main { color: var(--coral); }
-.point--mint { background: #edf9f4; border-color: #bce8d7; }
-.point--mint .point__main { color: #137a54; }
-.point--blue { background: #eef4ff; border-color: #c5d7f7; }
-.point--blue .point__main { color: #2d66d4; }
+.point__sub {
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.82);
+  white-space: nowrap;
+}
 
 /* 휴대폰·태블릿: 히어로를 가운데 정렬 (아래 단가표 제목과 맞춤) */
 @media (max-width: 959px) {
