@@ -2024,3 +2024,47 @@ p, li, dd {
 @media (prefers-reduced-motion: reduce) {
   .mini__dot { animation: none; }
 }
+
+/* PC: 왼쪽 = 문구·기종 고르기, 오른쪽 = 사진 + 바로가기 배너 3개 (휴대폰은 HTML 순서대로 배너가 사진 위) */
+@media (min-width: 960px) {
+  .hero__grid {
+    align-items: start;
+    row-gap: 12px;
+  }
+
+  .hero__copy {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .hero__media {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .hero__grid > .minis {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0;
+  }
+
+  .hero__photo {
+    aspect-ratio: 16 / 9.4;
+  }
+}
+
+/* 휴대폰: 배너와 위 약속 띠 사이 간격 맞춤 */
+.hero__grid > .minis {
+  margin-top: 0;
+}
+
+/* 좁은 폰: 탭 이름("하우징 · 카메라")이 가운뎃점에서 끊기지 않게 한 줄로 */
+@media (max-width: 400px) {
+  .device-tab {
+    padding-left: 2px;
+    padding-right: 2px;
+    font-size: 15px;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+}
