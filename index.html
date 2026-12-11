@@ -78,6 +78,11 @@
           <li class="point"><strong class="point__main">당일 수리</strong><span class="point__sub">아이폰·갤럭시</span></li>
           <li class="point"><strong class="point__main">전 기종</strong><span class="point__sub">수리 가능</span></li>
         </ul>
+
+        <a class="more-pill" href="#more">
+          <span class="more-pill__badge">혜택</span>
+          <span class="more-pill__text">알뜰폰 개통 · 중고폰 사고팔기 · 렌탈</span>
+        </a>
       </div>
 
       <figure class="hero__media">
@@ -97,6 +102,52 @@
   <main>
     <!-- ② 수리 단가표 2개: 아이폰 / 갤럭시·아이패드 (구성은 js/boards.js, 화면은 js/app.js가 그림) -->
     <div id="boards"></div>
+
+    <!-- ②-2 수리 말고도: 알뜰폰 · 중고폰 · 렌탈 (사장님 요청) -->
+    <section class="more" id="more" aria-labelledby="more-title">
+      <div class="wrap wrap--board">
+        <div class="pricing__head">
+          <p class="pricing__eyebrow">수리 말고도</p>
+          <h2 class="pricing__title" id="more-title"><em>폰 생활</em>, 여기서 한 번에</h2>
+          <p class="pricing__sub">통신비는 줄이고, 안 쓰는 폰은 팔고, 필요한 가전은 렌탈로.</p>
+        </div>
+        <div class="more__grid">
+          <article class="svc svc--mvno">
+            <div class="svc__copy">
+              <p class="svc__tag"><span class="svc__dot" aria-hidden="true"></span>통신비 절약</p>
+              <h3 class="svc__title">알뜰폰 개통</h3>
+              <p class="svc__desc">통신 3사 알뜰폰을 매장에서 바로 개통해 드려요.</p>
+              <ul class="svc__chips"><li>SK 세븐모바일</li><li>KT M모바일</li><li>U+유모바일</li></ul>
+            </div>
+            <img class="svc__img" src="assets/img/svc-mvno.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+            <a class="svc__cta js-tel" href="#">요금제 상담하기</a>
+          </article>
+          <article class="svc svc--usedphone">
+            <div class="svc__copy">
+              <p class="svc__tag"><span class="svc__dot" aria-hidden="true"></span>사고 · 팔고</p>
+              <h3 class="svc__title">중고폰 사고팔기</h3>
+              <p class="svc__desc">중고폰 구매부터 <span class="phrase">고장 난 폰</span> 매입까지 한 번에.</p>
+              <ul class="svc__list">
+                <li>검증·보증된 중고폰 판매</li>
+                <li>망가진 폰·파손된 폰도 매입</li>
+                <li>꼼꼼히 확인하고 좋은 값에 매입</li>
+              </ul>
+            </div>
+            <img class="svc__img" src="assets/img/svc-usedphone.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+            <a class="svc__cta js-tel" href="#">매입 가격 물어보기</a>
+          </article>
+          <article class="svc svc--rental">
+            <div class="svc__copy">
+              <p class="svc__tag"><span class="svc__dot" aria-hidden="true"></span>품목 상관없이</p>
+              <h3 class="svc__title">렌탈 상담</h3>
+              <p class="svc__desc">정수기·비데·공기청정기·가전까지, 원하시는 품목이 있으면 상담해 드려요.</p>
+            </div>
+            <img class="svc__img" src="assets/img/svc-rental.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+            <a class="svc__cta js-tel" href="#">렌탈 상담하기</a>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <!-- ③ 친근한 매장 약속 & A/S 안내 -->
     <section class="promise" aria-label="매장 수리 약속">

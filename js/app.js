@@ -232,6 +232,7 @@
     const tel = s.phone.replace(/[^0-9+]/g, "");
     $("btn-call").href = "tel:" + tel;
     $("btn-sms").href = "sms:" + tel;
+    document.querySelectorAll(".js-tel").forEach((a) => (a.href = "tel:" + tel));
     // 카톡: 채널 주소가 있으면 바로 연결, 없고 개인 ID만 있으면 "카톡 ID 복사" 버튼
     const kb = $("btn-kakao");
     if (s.kakao) { kb.href = s.kakao; kb.hidden = false; }
