@@ -49,12 +49,12 @@
   --shadow-dock: 0 -4px 18px rgba(36, 38, 43, 0.08);
 }
 
-body[data-device="galaxy"] {
+[data-device="galaxy"] {
   --device-accent: #2d66d4;
   --device-soft: #eef4ff;
 }
 
-body[data-device="ipad"] {
+[data-device="ipad"] {
   --device-accent: #188a78;
   --device-soft: #ecf8f5;
 }
@@ -918,24 +918,6 @@ img {
   text-wrap: balance;
 }
 
-/* 배터리 탭 선택 시 일반~대용량 안내 */
-.battery-note {
-  display: none;
-  margin: 11px 0 0;
-  padding: 10px 13px;
-  border-radius: 12px;
-  background: #edf9f4;
-  border: 1px solid #bce8d7;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.5;
-  color: #146949;
-}
-
-.quote:has(.tab[data-repair="battery"][aria-selected="true"]) .battery-note {
-  display: block;
-}
-
 .notice {
   margin: 12px 0 0;
   font-size: 12.5px;
@@ -1647,4 +1629,97 @@ input:focus-visible {
   padding: 10px 4px;
   gap: 5px;
   font-size: 13.5px;
+}
+
+/* ==========================================================================
+   단가표 2개 · 폴더 탭 = 수리 종류 묶음 (사장님 피드백 반영)
+   ========================================================================== */
+[data-device="data"] {
+  --device-accent: #7a4fd1;
+  --device-soft: #f4effd;
+}
+
+.pricing + .pricing {
+  padding-top: 4px;
+}
+
+.device-tab {
+  line-height: 1.2;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+
+.board__sub {
+  margin: -4px 2px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+}
+
+.price-tag--part,
+.price-tag--board {
+  background: var(--tag-glass);
+}
+
+.price-tag--board {
+  background: #7a4fd1;
+}
+
+.model-card__price--part .model-card__won,
+.model-card__price--board .model-card__won {
+  color: var(--ink-2);
+}
+
+.quote__eyebrow {
+  color: var(--device-accent);
+}
+
+.quote .price-list {
+  margin-top: 14px;
+}
+
+.price-card--row-ask {
+  padding: 11px 16px;
+  background: var(--bg);
+  border-style: dashed;
+}
+
+.price-card--row-ask .price-card__grade {
+  font-size: 15px;
+}
+
+.price-card__price .ask {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink-2);
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--line-strong);
+}
+
+.info-card {
+  padding: 4px 2px 2px;
+}
+
+.info-card__title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 5.5vw, 28px);
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+}
+
+.info-card .price-card__sub + .price-card__sub {
+  margin-top: 4px;
+}
+
+.info-card__cta {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--device-accent);
 }

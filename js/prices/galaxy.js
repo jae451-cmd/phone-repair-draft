@@ -1,28 +1,20 @@
 /*
  * 갤럭시 단가표 — 가격 고치는 법은 js/shop.js 맨 위 설명 참고.
- * ⚠ 초안: 모델 목록만 있고 가격은 아직 없습니다 (전부 "가격 문의"로 표시).
- *   가격을 받으면 예) lcd: { genuine: 350000, refurb: 220000 } 처럼 채우세요.
+ * ⚠ 초안: 모델 목록만 있고 가격은 아직 없습니다 (전부 "문의"로 표시).
+ *   가격을 받으면 모델에 p: { lcd: 350000, lcdCompat: 200000, battery: 50000 } 처럼 채우세요.
  */
 window.REPAIR_DEVICES.push({
   id: "galaxy",
   label: "갤럭시",
   searchHint: "예: S24 울트라, 폴드6",
 
-  // 견적 아래 안내 (수리 종류별, "*"는 전체) — 매장 블로그 공지 기준
-  notes: {
-    lcd: "유리만 깨지고 화면은 멀쩡하다면 액정 통째 교체 대신 유리 복원으로 60~80% 저렴하게 고칠 수 있어요 (매장 안내 기준). 가능한지 전화·문자로 먼저 물어봐 주세요.",
+  // 수리 항목 (탭 구성은 js/boards.js)
+  items: {
+    lcd:       { label: "정품 액정", short: "정품액정", sub: "삼성 정품 액정", tag: "lcd", badge: "추천" },
+    lcdCompat: { label: "호환성 액정", short: "호환액정", sub: "내구성은 약하나 저렴", tag: "lcd" },
+    battery:   { label: "배터리", short: "배터리", sub: "빨리 닳음 · 부풂 · 꺼짐", tag: "battery" },
+    backglass: { label: "후면 유리", short: "후면유리", sub: "뒷면 유리 깨짐", tag: "part" },
   },
-
-  repairs: [
-    { id: "lcd", label: "액정", desc: "깨짐 · 터치 불량 · 화면 줄 · 번인" },
-    { id: "battery", label: "배터리", desc: "빨리 닳음 · 부풂 · 꺼짐" },
-  ],
-
-  grades: [
-    { id: "genuine", label: "정품", sub: "삼성 정품 액정", badge: "추천" },
-    { id: "refurb", label: "재생", sub: "정품 재생 액정" },
-    { id: "compat", label: "호환성", sub: "내구성은 약하나 저렴" },
-  ],
 
   series: [
     { id: "s", label: "S 시리즈" },

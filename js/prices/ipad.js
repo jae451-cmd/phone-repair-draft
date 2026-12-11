@@ -1,28 +1,20 @@
 /*
  * 아이패드 단가표 — 가격 고치는 법은 js/shop.js 맨 위 설명 참고.
- * ⚠ 초안: 모델 목록만 있고 가격은 아직 없습니다 (전부 "가격 문의"로 표시).
- *   아이패드는 액정을 "유리(터치)"와 "LCD(화면)"로 나눠 받는 곳이 많아 수리 종류를 셋으로 둡니다.
+ * ⚠ 초안: 모델 목록만 있고 가격은 아직 없습니다 (전부 "문의"로 표시).
+ *   가격을 받으면 모델에 p: { lcd: 300000, battery: 120000 } 처럼 채우세요.
  */
 window.REPAIR_DEVICES.push({
   id: "ipad",
   label: "아이패드",
   searchHint: "예: 프로 11, 에어, 미니",
 
-  // 견적 아래 안내 — 아이패드는 부품 주문 후 수리 (매장 블로그 기준)
-  notes: {
-    "*": "아이패드는 부품을 주문한 뒤 수리해요. 기종을 알려주시면 부품 도착 일정과 금액을 함께 안내해 드려요.",
+  // 수리 항목 (탭 구성은 js/boards.js)
+  items: {
+    lcd:       { label: "정품 액정", short: "정품액정", sub: "정품 부품 · 유리·화면 불량", tag: "lcd", badge: "추천" },
+    battery:   { label: "배터리", short: "배터리", sub: "빨리 닳음 · 부풂 · 충전 불량", tag: "battery" },
+    etc:       { label: "기타 부품", short: "기타부품", sub: "충전 단자 · 버튼 · 카메라 등", tag: "part" },
+    mainboard: { label: "메인보드", short: "메인보드", sub: "전원 · 부팅 불량 등 기판 수리", tag: "board", from: true },
   },
-
-  repairs: [
-    { id: "glass", label: "유리·터치", desc: "유리 깨짐 · 터치 불량" },
-    { id: "lcd", label: "화면(LCD)", desc: "화면 줄 · 멍 · 안 나옴" },
-    { id: "battery", label: "배터리", desc: "빨리 닳음 · 부풂 · 충전 불량" },
-  ],
-
-  grades: [
-    { id: "genuine", label: "정품", sub: "정품 부품", badge: "추천" },
-    { id: "compat", label: "호환성", sub: "내구성은 약하나 저렴" },
-  ],
 
   series: [
     { id: "pro", label: "프로" },

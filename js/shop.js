@@ -6,10 +6,14 @@
  *   js/prices/galaxy.js   갤럭시
  *   js/prices/ipad.js     아이패드
  *
+ * 단가표 탭 구성(아이폰 3탭 / 갤럭시·아이패드·데이터 복원 3탭)은 js/boards.js
+ *
  * 가격 고치는 법
- *   - 숫자만 바꾸면 됩니다. 예) lcd: { genuine: 250000 }  →  lcd: { genuine: 270000 }
- *   - 가격이 없는 모델은 lcd 부분을 빼 두면 화면에 "가격 문의"로 나옵니다.
- *   - 배터리 가격은 battery: { genuine: 90000 } 처럼 lcd 옆에 추가하세요.
+ *   - 모델 줄의 p: { ... } 안 숫자만 바꾸면 됩니다. 예) p: { lcd: 250000 }  →  p: { lcd: 270000 }
+ *   - 가격 추가: p: { lcd: 250000, battery: 50000, housing: 50000 } 처럼 쉼표로 이어 쓰기
+ *     (항목 이름은 각 기기 파일 맨 위 items 참고: lcd, lcdCompat, battery, batteryHigh, housing,
+ *      backglass, frontCam, rearCam, etc, mainboard, water)
+ *   - 가격이 없는 항목은 화면에 "문의"로 나옵니다.
  *   - 쉼표(,)와 따옴표를 지우지 않게 주의하세요.
  */
 window.REPAIR_DATA = {
