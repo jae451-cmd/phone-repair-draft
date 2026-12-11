@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>폰 수리비 바로 확인 · 아이폰 · 갤럭시 · 아이패드</title>
+  <meta name="claude:search" content="동네 휴대폰 수리점 홍보용 원페이지 단가표입니다. 아이폰, 갤럭시, 아이패드 탭에서 기종별 공식 제품 사진과 액정·배터리 수리비를 한눈에 보고, 모델을 눌러 상세 견적 복사나 전화·문자 문의를 할 수 있습니다.">
+  <meta name="description" content="내 폰 모델을 누르면 아이폰·갤럭시·아이패드 액정·배터리 수리비가 바로 나와요.">
+  <meta name="theme-color" content="#FFF9F5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23E8453C'/%3E%3Crect x='10' y='5.5' width='12' height='21' rx='2.8' fill='none' stroke='%23FFFFFF' stroke-width='2.2'/%3E%3Cline x1='14' y1='22.5' x2='18' y2='22.5' stroke='%23FFFFFF' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kfonts/nanum-square-round/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 상단 브랜드 바 (내비게이션 메뉴 없는 깔끔한 단일 헤더) -->
+  <div class="topbar">
+    <div class="wrap topbar__in">
+      <div class="topbar__brand">
+        <span class="topbar__dot" aria-hidden="true"></span>
+        <span class="topbar__shop" data-bind="shop-name"></span>
+      </div>
+      <div class="topbar__right">
+        <p class="topbar__draft" hidden data-bind="draft">초안 단가 · 확정 전</p>
+        <a class="topbar__jump" href="#pricing">단가표 바로가기 ↓</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ① 친근한 이벤트 단가표 히어로 -->
+  <header class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="hero__badge">향남 아이폰 · 갤럭시 · 아이패드 수리</p>
+        <h1 class="hero__title">우리 동네 폰 수리비<br><em>기종 누르면 바로 확인!</em></h1>
+        <p class="hero__lead">번거롭게 전화로 일일이 묻지 마세요. 내 폰 기종을 누르면 액정·배터리 수리비가 바로 나와요.</p>
+
+        <div class="hero__actions">
+          <a class="hero__cta" href="#pricing">
+            <span>내 폰 수리비 보러가기</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="18 13 12 19 6 13"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div class="hero__chips" aria-label="매장 장점">
+          <span>3개월 무상 A/S</span>
+          <span>아이폰·갤럭시 당일 수리</span>
+          <span>전 기종 가능</span>
+        </div>
+      </div>
+
+      <figure class="hero__media">
+        <img
+          class="hero__photo"
+          src="assets/img/hero-workbench.webp"
+          alt="정밀 공구로 스마트폰을 꼼꼼히 점검하고 수리하는 작업대"
+          width="1600"
+          height="1200"
+          fetchpriority="high"
+          decoding="async"
+        >
+        <figcaption class="hero__caption">매장 작업대에서 직접 꼼꼼하게 수리해 드려요 <span class="hero__caption-tag">연출 예시</span></figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <main>
+    <!-- ② 기기별 수리 단가표 (아이폰 / 갤럭시 / 아이패드 한 장씩 전환) -->
+    <section class="pricing" id="pricing" aria-label="기기별 수리 단가표">
+      <div class="wrap wrap--board">
+        <div class="pricing__head">
+          <p class="pricing__eyebrow">한눈에 보는 수리비</p>
+          <h2 class="pricing__title"><em>아이폰 · 갤럭시 · 아이패드</em> <span class="nowrap">수리 단가표</span></h2>
+          <p class="pricing__sub">기기를 고른 뒤 내 모델을 누르면 상세 견적과 복사 버튼이 열려요.</p>
+        </div>
+
+        <!-- 핵심 UI: 기기별 단가표 탭 3장 -->
+        <div class="device-tabs" id="device-tabs" role="tablist" aria-label="기기 종류"></div>
+
+        <div class="board">
+          <!-- STEP 1: 모델 격자 -->
+          <section class="step" id="step-model" aria-labelledby="step-model-title">
+            <div class="step__head">
+              <h3 class="step__title" id="step-model-title">
+                <span data-bind="device-label">아이폰</span> 기종 선택
+              </h3>
+              <span class="step__hint">카드를 누르면 아래에 견적이 열려요</span>
+            </div>
+
+            <div class="step__controls">
+              <label class="search">
+                <span class="sr-only">모델 검색</span>
+                <svg class="search__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7.5"></circle>
+                  <line x1="20" y1="20" x2="16.5" y2="16.5"></line>
+                </svg>
+                <input type="search" id="model-search" placeholder="모델 검색 (예: 15 프로, 12 mini)" autocomplete="off">
+              </label>
+
+              <div class="chips" id="series-chips" role="tablist" aria-label="시리즈"></div>
+            </div>
+
+            <ul class="model-grid" id="model-grid"></ul>
+            <p class="empty" id="model-empty" hidden>찾는 모델이 목록에 없어요. 아래 전화나 문자로 모델명만 보내주시면 바로 알려드릴게요!</p>
+          </section>
+
+          <!-- STEP 2~3: 선택한 기종 상세 견적 -->
+          <section class="quote" id="quote" hidden aria-live="polite">
+            <div class="quote__head">
+              <button type="button" class="quote__back" id="quote-back" aria-label="모델 다시 선택">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <div class="quote__photo" id="quote-photo" aria-hidden="true"></div>
+              <div class="quote__titles">
+                <p class="quote__eyebrow">선택한 내 기종</p>
+                <h3 class="quote__model" id="quote-model"></h3>
+              </div>
+            </div>
+
+            <div class="tabs" id="repair-tabs" role="tablist" aria-label="수리 종류"></div>
+            <p class="tabs__desc" id="repair-desc"></p>
+            <p class="device-note" id="device-note" hidden></p>
+
+            <ul class="price-list" id="price-list"></ul>
+
+            <p class="battery-note">일반 용량부터 대용량까지 기종에 맞춰 교체해 드려요. 대용량이나 정확한 금액은 전화·문자로 편하게 물어봐 주세요!</p>
+
+            <p class="notice">
+              <strong data-bind="vat"></strong> · <span data-bind="disclaimer"></span>
+            </p>
+
+            <div class="actions">
+              <button type="button" class="btn btn--copy" id="copy-quote">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="12" height="12" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>견적 문구 복사</span>
+              </button>
+              <button type="button" class="btn btn--link" id="copy-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.93"></path>
+                  <path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19.07"></path>
+                </svg>
+                <span>이 견적 링크 복사</span>
+              </button>
+            </div>
+            <p class="toast" id="toast" role="status" hidden></p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ 친근한 매장 약속 & A/S 안내 -->
+    <section class="promise" aria-label="매장 수리 약속">
+      <div class="wrap wrap--board">
+        <div class="promise__box">
+          <div class="promise__grid">
+            <div class="promise__item">
+              <span class="promise__tag">A/S 보장</span>
+              <h2 class="promise__title">3개월 무상 A/S</h2>
+              <p class="promise__desc">수리 후 부품 자체 불량이 생기면 3개월 안에 무상으로 다시 봐드려요.</p>
+              <p class="promise__note">※ 고객 과실 파손·침수·임의 분해는 제외</p>
+            </div>
+            <div class="promise__item">
+              <span class="promise__tag promise__tag--mint">빠른 출고</span>
+              <h2 class="promise__title">대부분 당일 수리</h2>
+              <p class="promise__desc">아이폰·갤럭시 액정·배터리 교체는 대부분 맡기신 날 바로 찾아가실 수 있어요.</p>
+              <p class="promise__note">※ 아이패드는 부품 주문 후 수리해요</p>
+            </div>
+            <div class="promise__item">
+              <span class="promise__tag promise__tag--navy">전 기종</span>
+              <h2 class="promise__title">아이폰 · 갤럭시 · 아이패드</h2>
+              <p class="promise__desc">구형 모델부터 최신 기종까지 부품 확인 후 친절하게 안내해 드려요.</p>
+            </div>
+          </div>
+          <ul class="perks" id="perks"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ④ 오시기 전 안내 -->
+    <section class="guide" aria-labelledby="guide-title">
+      <div class="wrap wrap--board">
+        <div class="guide__card">
+          <div class="guide__copy">
+            <h2 class="guide__title" id="guide-title">오시기 전에 재고만 가볍게 물어봐 주세요!</h2>
+            <p class="guide__text">단가표에서 수리비를 먼저 확인하시고 전화나 문자로 기종만 알려주시면 부품 재고와 걸리는 시간을 바로 답장드려요.</p>
+          </div>
+          <div class="guide__meta">
+            <span class="guide__meta-label">매장 안내</span>
+            <p class="guide__meta-val" data-bind="shop-meta"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑤ 오시는 길 · 주차 -->
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <div class="wrap wrap--board">
+        <div class="visit__card">
+          <div class="visit__head">
+            <h2 class="visit__title" id="visit-title">오시는 길 · 주차 안내</h2>
+            <a class="visit__map" id="visit-map" href="#" target="_blank" rel="noopener">네이버 지도로 보기 →</a>
+          </div>
+          <dl class="visit__info" id="visit-info"></dl>
+          <div class="visit__parking">
+            <p class="visit__label">🚗 주차</p>
+            <ul class="visit__list" id="visit-parking"></ul>
+          </div>
+          <p class="visit__extras" id="visit-extras" hidden></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ⑤ 문의 CTA: 모바일 하단 고정 바 / 데스크톱 정돈된 푸터 바 -->
+  <footer class="contact" aria-label="수리 예약 및 문의">
+    <div class="wrap wrap--board contact__in">
+      <div class="contact__info">
+        <strong class="contact__shop" data-bind="shop-name"></strong>
+        <p class="contact__meta" data-bind="shop-meta"></p>
+      </div>
+      <div class="contact__buttons">
+        <a class="btn btn--call" id="btn-call" href="#">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>전화 걸기</span>
+        </a>
+        <a class="btn btn--sms" id="btn-sms" href="#">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>문자 보내기</span>
+        </a>
+        <a class="btn btn--kakao" id="btn-kakao" href="#" target="_blank" rel="noopener" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 4C7.03 4 3 7.13 3 11c0 2.48 1.65 4.66 4.14 5.91l-.88 3.24a.5.5 0 0 0 .74.56l3.77-2.49c.4.05.81.08 1.23.08 4.97 0 9-3.13 9-7s-4.03-7-9-7z"></path>
+          </svg>
+          <span>카카오톡</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/shop.js"></script>
+  <script src="js/prices/iphone.js"></script>
+  <script src="js/prices/galaxy.js"></script>
+  <script src="js/prices/ipad.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
