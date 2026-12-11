@@ -51,15 +51,27 @@
         <h1 class="hero__title">우리 동네 폰 수리비<br><em>기종 누르면 바로 확인!</em></h1>
         <p class="hero__lead">번거롭게 전화로 일일이 묻지 마세요. 내 폰 기종을 누르면 액정·배터리 수리비가 바로 나와요.</p>
 
-        <div class="hero__actions">
-          <a class="hero__cta" href="#pricing">
-            <span>내 폰 수리비 보러가기</span>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <polyline points="18 13 12 19 6 13"></polyline>
-            </svg>
-          </a>
-        </div>
+        <nav class="picker" aria-label="내 기기 수리비 바로가기">
+          <p class="picker__title">내 기기를 누르면 바로 이동해요 👇</p>
+          <div class="picker__grid">
+            <a class="picker__btn" href="?tab=iphone-lcd" data-go="iphone-lcd">
+              <img src="assets/phones/iphone-16.webp" alt="" width="64" height="64">
+              <span>아이폰</span>
+            </a>
+            <a class="picker__btn" href="?tab=galaxy" data-go="galaxy">
+              <img src="assets/phones/galaxy-s-ultra.webp" alt="" width="64" height="64">
+              <span>갤럭시</span>
+            </a>
+            <a class="picker__btn" href="?tab=ipad" data-go="ipad">
+              <img src="assets/phones/ipad-modern.webp" alt="" width="64" height="64">
+              <span>아이패드</span>
+            </a>
+            <a class="picker__btn" href="?tab=data" data-go="data">
+              <span class="picker__icon" aria-hidden="true">💾</span>
+              <span>데이터 복원</span>
+            </a>
+          </div>
+        </nav>
 
         <div class="hero__chips" aria-label="매장 장점">
           <span>3개월 무상 A/S</span>

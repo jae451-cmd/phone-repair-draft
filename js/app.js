@@ -293,6 +293,14 @@
     document.addEventListener("error", (e) => { if (e.target.tagName === "IMG" && e.target.closest(".model-card, .quote__photo")) e.target.remove(); }, true);
     document.addEventListener("click", (e) => { if (e.target.closest("[data-copy-kakao]")) copyKakaoId(); });
 
+    // 첫 화면 바로가기 버튼 → 해당 단가표 탭으로 이동
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-go]"); if (!a) return;
+      const board = boards.find((b) => b.hasTab(a.dataset.go)); if (!board) return;
+      e.preventDefault();
+      board.open(a.dataset.go);
+    });
+
     const p = new URLSearchParams(location.search);
     const tabId = tabFromUrl(p);
     const target = tabId && boards.find((b) => b.hasTab(tabId));

@@ -1723,3 +1723,59 @@ input:focus-visible {
   font-weight: 800;
   color: var(--device-accent);
 }
+
+/* 첫 화면 기기 바로가기 버튼 */
+.picker {
+  margin-top: 15px;
+}
+
+.picker__title {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.picker__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.picker__btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 10px 4px 9px;
+  border-radius: 15px;
+  border: 2px solid var(--coral-line);
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.picker__btn:hover {
+  border-color: var(--coral);
+  transform: translateY(-2px);
+}
+
+.picker__btn img,
+.picker__icon {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.picker__icon {
+  display: grid;
+  place-items: center;
+  font-size: 34px;
+}
