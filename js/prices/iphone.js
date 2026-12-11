@@ -92,9 +92,9 @@ window.REPAIR_DEVICES.push({
     { id: "iphone-8", name: "아이폰 8", series: "old", img: "iphone-home", p: { lcd: 100000, battery: 50000, backglass: 70000 } },                  // [표]
     { id: "iphone-7-plus", name: "아이폰 7 Plus", series: "old", img: "iphone-home-plus", p: { lcd: 110000, battery: 50000 } },        // [표] 7+
     { id: "iphone-7", name: "아이폰 7", series: "old", img: "iphone-home", p: { battery: 50000 } },
-    { id: "iphone-6s-plus", name: "아이폰 6S Plus", series: "old", img: "iphone-home", p: { lcd: 90000, battery: 50000 } },       // [표] 6S+
+    { id: "iphone-6s-plus", name: "아이폰 6S Plus", series: "old", img: "iphone-home-plus", p: { lcd: 90000, battery: 50000 } },       // [표] 6S+
     { id: "iphone-6s", name: "아이폰 6S", series: "old", img: "iphone-home", p: { lcd: 80000, battery: 50000 } },                 // [표]
-    { id: "iphone-6-plus", name: "아이폰 6 Plus", series: "old", img: "iphone-home", p: { battery: 50000 } },
+    { id: "iphone-6-plus", name: "아이폰 6 Plus", series: "old", img: "iphone-home-plus", p: { battery: 50000 } },
     { id: "iphone-6", name: "아이폰 6", series: "old", img: "iphone-home", p: { lcd: 70000, battery: 50000 } },                   // [표]
   ],
 
