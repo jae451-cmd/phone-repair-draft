@@ -1888,3 +1888,61 @@ p, li, dd {
     font-size: 26px;
   }
 }
+
+/* 약속 3개: 오른쪽에 큰 아이콘 원 — 빈 공간 채우기 */
+.promise__item {
+  position: relative;
+  padding-right: 86px;
+}
+
+.promise__icon {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: var(--coral-soft);
+  color: var(--coral);
+}
+
+.promise__item + .promise__item .promise__icon {
+  top: calc(50% + 8px);
+}
+
+.promise__icon svg {
+  width: 36px;
+  height: 36px;
+}
+
+.promise__item:nth-child(2) .promise__icon {
+  background: #edf9f4;
+  color: #199a6a;
+}
+
+.promise__item:nth-child(3) .promise__icon {
+  background: #eef4ff;
+  color: #2d66d4;
+}
+
+@media (min-width: 640px) {
+  .promise__item {
+    padding-right: 0;
+  }
+
+  .promise__icon {
+    position: static;
+    transform: none;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 10px;
+  }
+
+  .promise__icon svg {
+    width: 28px;
+    height: 28px;
+  }
+}
