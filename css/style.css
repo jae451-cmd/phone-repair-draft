@@ -1714,71 +1714,77 @@ input:focus-visible {
   color: var(--device-accent);
 }
 
-/* 첫 화면 기기 바로가기 — 흰 카드 한 장에 작은 버튼 4칸 */
+/* 첫 화면 기기 바로가기 — 알약 버튼 + 화살표 (눌러야 하는 게 보이게) */
 .picker {
   margin-top: 16px;
 }
 
 .picker__title {
-  margin: 0 0 8px;
-  font-size: 12.5px;
+  margin: 0 0 9px;
+  font-size: 14.5px;
   font-weight: 800;
-  color: var(--muted);
+  color: var(--ink);
 }
 
 .picker__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  padding: 6px;
-  border-radius: 16px;
-  background: #ffffff;
-  box-shadow: 0 1px 2px rgba(60, 35, 25, 0.05), 0 8px 22px rgba(60, 35, 25, 0.08);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .picker__btn {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 7px 2px 6px;
-  border-radius: 11px;
+  gap: 8px;
+  padding: 6px 7px 6px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+  background: #ffffff;
   color: var(--ink);
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: -0.02em;
   white-space: nowrap;
   text-decoration: none;
-  transition: background-color 0.14s ease;
+  box-shadow: 0 3px 8px rgba(60, 35, 25, 0.1);
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
 }
 
-.picker__btn {
-  position: relative;
+.picker__btn::after {
+  content: "›";
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  padding-bottom: 3px;
+  border-radius: 50%;
+  background: var(--coral);
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 1;
 }
 
-.picker__btn + .picker__btn::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 12px;
-  bottom: 12px;
-  width: 1px;
-  background: var(--line);
+.picker__btn:hover {
+  border-color: var(--coral);
 }
 
-.picker__btn:hover,
 .picker__btn:active {
-  background: var(--bg-soft);
+  transform: translateY(2px);
+  box-shadow: 0 1px 3px rgba(60, 35, 25, 0.1);
 }
 
 .picker__btn img,
 .picker__icon {
-  width: 44px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
+  flex: none;
   object-fit: contain;
 }
 
 .picker__btn img {
-  transform: scale(1.18);
+  transform: scale(1.15);
 }
 
 .picker__icon {
