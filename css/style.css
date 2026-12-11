@@ -1625,3 +1625,26 @@ input:focus-visible {
 .device-note + .price-list {
   margin-top: 10px;
 }
+
+.visit__copy {
+  margin-left: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid #ebd300;
+  background: #fee500;
+  color: #191919;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  vertical-align: 1px;
+}
+
+/* 하단 문의 버튼 3개(카톡 포함)일 때 한 줄 유지 */
+.contact__buttons:has(.btn--kakao:not([hidden])) .btn {
+  flex: 1;
+  white-space: nowrap;
+  padding: 10px 4px;
+  gap: 5px;
+  font-size: 13.5px;
+}

@@ -44,7 +44,16 @@
     const tel = s.phone.replace(/[^0-9+]/g, "");
     $("btn-call").href = "tel:" + tel;
     $("btn-sms").href = "sms:" + tel;
-    if (s.kakao) { $("btn-kakao").href = s.kakao; $("btn-kakao").hidden = false; }
+    // 카톡: 채널 주소가 있으면 바로 연결, 없고 개인 ID만 있으면 "카톡 ID 복사" 버튼
+    const kb = $("btn-kakao");
+    if (s.kakao) { kb.href = s.kakao; kb.hidden = false; }
+    else if (s.kakaoId) {
+      kb.removeAttribute("target"); kb.removeAttribute("rel");
+      kb.setAttribute("role", "button");
+      kb.querySelector("span").textContent = "카톡 ID";
+      kb.hidden = false;
+      kb.addEventListener("click", (e) => { e.preventDefault(); copyKakaoId(); });
+    }
 
     $("perks").innerHTML = D.perks.map((p) => `<li>${p}</li>`).join("");
     renderVisit();
@@ -58,7 +67,7 @@
       ["주소", s.address],
       ["영업시간", s.hours],
       ["전화", s.phone && `<a href="tel:${s.phone.replace(/[^0-9+]/g, "")}">${esc(s.phone)}</a>`, true],
-      ["카톡 ID", s.kakaoId],
+      ["카톡 ID", s.kakaoId && `${esc(s.kakaoId)} <button type="button" class="visit__copy" data-copy-kakao>복사</button>`, true],
     ].filter((r) => r[1]);
     el.innerHTML = rows.map(([k, v, raw]) => `<div class="visit__row"><dt>${k}</dt><dd>${raw ? v : esc(v)}</dd></div>`).join("");
     const pk = $("visit-parking");
@@ -160,14 +169,18 @@
     if (scroll && state.model) $("quote").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  async function copy(text, msg) {
+  function copyKakaoId() {
+    copy(D.shop.kakaoId, `카톡 ID "${D.shop.kakaoId}" 복사! 카톡 친구 추가 → ID로 검색에 붙여넣어 주세요.`, 3200);
+  }
+
+  async function copy(text, msg, ms) {
     try { await navigator.clipboard.writeText(text); }
     catch (e) {
       const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
       ta.select(); document.execCommand("copy"); ta.remove();
     }
     const t = $("toast"); t.textContent = msg; t.hidden = false;
-    clearTimeout(copy._t); copy._t = setTimeout(() => (t.hidden = true), 1800);
+    clearTimeout(copy._t); copy._t = setTimeout(() => (t.hidden = true), ms || 1800);
   }
 
   function bindEvents() {
@@ -197,6 +210,7 @@
       $("step-model").scrollIntoView({ behavior: "smooth", block: "start" });
     });
     $("copy-quote").addEventListener("click", () => copy(quoteText(), "견적 문구를 복사했어요. 문자에 붙여넣기 하세요."));
+    document.addEventListener("click", (e) => { if (e.target.closest("[data-copy-kakao]")) copyKakaoId(); });
     $("copy-link").addEventListener("click", () => copy(shareUrl(), "링크를 복사했어요."));
   }
 
