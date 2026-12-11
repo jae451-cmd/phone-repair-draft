@@ -2085,3 +2085,46 @@ p, li, dd {
     padding-right: 3.5px;
   }
 }
+
+/* 검수 반영: 휴대폰 3열 유지하되 카드 글자 키움 (가격은 "59만원"으로 짧게, 사진은 조금 작게) */
+@media (max-width: 767px) {
+  .model-card__img {
+    height: 70px;
+  }
+
+  .model-card__name {
+    font-size: 13px;
+  }
+
+  .price-tag {
+    font-size: 10.5px;
+    padding: 3px 5px;
+  }
+
+  .model-card__won {
+    font-size: 13px;
+    letter-spacing: -0.03em;
+  }
+}
+
+/* 검수 반영: 손가락으로 누르는 곳은 최소 44px, 검색창 16px(아이폰 자동 확대 방지) */
+.chip {
+  min-height: 44px;
+}
+
+.search input {
+  height: 46px;
+  font-size: 16px;
+}
+
+.quote__back {
+  width: 44px;
+  height: 44px;
+}
+
+.visit__copy {
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 13px;
+  vertical-align: middle;
+}

@@ -9,6 +9,7 @@
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
   // 줄바꿈은 의미 단위에서만: 쉼표 뒤·괄호 앞에서 끊고, 한 덩어리는 같이 내려가게
   const phrases = (t) => String(t).split(/(?<=,)\s+|\s+(?=\()/).map((x) => `<span class="phrase">${esc(x)}</span>`).join(" ");
+  let lastPick = ""; // 마지막으로 견적 본 기종 (문자 문의에 자동으로 넣음)
   const photo = (m, cls) => m.img ? `<img class="${cls}" src="assets/phones/${m.img}.webp" alt="" loading="lazy" decoding="async">` : "";
   const deviceOf = (id) => DEVICES.find((d) => d.id === id);
   const priceOf = (m, key) => (m && m.p && typeof m.p[key] === "number" ? m.p[key] : null);
@@ -130,7 +131,7 @@
           <span class="model-card__name">${label}</span>
           <span class="model-card__prices">${keys.map((k) => {
             const it = d.items[k], p = priceOf(m, k);
-            return `<span class="model-card__price model-card__price--${it.tag}"><small class="price-tag price-tag--${it.tag}">${it.short || it.label}</small><span class="model-card__won">${p ? won(p) + "~" : "문의"}</span></span>`;
+            return `<span class="model-card__price model-card__price--${it.tag}"><small class="price-tag price-tag--${it.tag}">${it.short || it.label}</small><span class="model-card__won">${p ? man(p) + (it.from ? "~" : "") : "문의"}</span></span>`;
           }).join("")}</span>
         </button></li>`;
       }).join("");
@@ -181,6 +182,7 @@
 
     function selectModel(id, scroll) {
       state.model = dev().models.find((m) => m.id === id) || null;
+      if (state.model) lastPick = state.model.name;
       renderModels(); renderQuote(); syncUrl();
       if (scroll && state.model) q("quote").scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -232,6 +234,10 @@
     const tel = s.phone.replace(/[^0-9+]/g, "");
     $("btn-call").href = "tel:" + tel;
     $("btn-sms").href = "sms:" + tel;
+    // 견적을 본 기종이 있으면 문자창에 문의 문구를 미리 넣음 (?&body= 는 아이폰·안드로이드 공통)
+    $("btn-sms").addEventListener("click", (e) => {
+      e.currentTarget.href = "sms:" + tel + (lastPick ? "?&body=" + encodeURIComponent("안녕하세요, " + lastPick + " 수리 견적 문의드려요.") : "");
+    });
     // 카톡: 채널 주소가 있으면 바로 연결, 없고 개인 ID만 있으면 "카톡 ID 복사" 버튼
     const kb = $("btn-kakao");
     if (s.kakao) { kb.href = s.kakao; kb.hidden = false; }

@@ -16,7 +16,7 @@ window.REPAIR_DEVICES.push({
   items: {
     lcd:         { label: "정품 액정", short: "정품액정", sub: "정품 추출 액정", tag: "lcd", badge: "추천" },
     lcdCompat:   { label: "호환성 액정", short: "호환액정", sub: "내구성은 약하나 저렴", tag: "lcd" },
-    battery:     { label: "배터리", short: "배터리", sub: "일반 용량 · 기종별 금액 상이", tag: "battery", from: true },
+    battery:     { label: "배터리", short: "배터리", sub: "일반 용량 (기종별 상이)", tag: "battery", from: true },
     batteryHigh: { label: "고용량 배터리", short: "고용량", sub: "더 오래 쓰는 대용량", tag: "battery", from: true },
     housing:     { label: "하우징", short: "하우징", sub: "테두리 · 몸체 교체", tag: "part" },
     backglass:   { label: "후면 유리", short: "후면유리", sub: "뒷면 유리 깨짐 · 기종별 금액 상이", tag: "part", from: true },
