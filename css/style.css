@@ -2187,3 +2187,13 @@ p, li, dd {
 .svc__desc {
   margin-top: 2px;
 }
+
+/* 카드 높이가 달라도 버튼은 항상 카드 맨 아래 같은 높이에 */
+.svc {
+  grid-template-rows: auto auto auto auto 1fr;
+}
+
+.svc__cta {
+  grid-row: 5;
+  align-self: end;
+}
