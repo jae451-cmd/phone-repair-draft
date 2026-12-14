@@ -234,7 +234,7 @@
       const sum = calcSummary();
       if (sum.pickedKeys.length > 0) {
         const desc = sum.pickedKeys.map((k) => formatItemLine(k)).join(" + ");
-        return `안녕하세요, ${m.name} [${desc}] 수리 재고와 소요 시간 문의드려요.`;
+        return `안녕하세요, ${m.name} [${desc}] ${sum.pickedKeys.length >= 2 ? "함께 수리 시 견적과" : "수리 재고와"} 소요 시간 문의드려요.`;
       }
       return `안녕하세요, ${m.name} ${state.tab.label} 수리 견적과 재고 문의드려요.`;
     }
@@ -247,7 +247,7 @@
       const lines = keys.map((k) => `· ${formatItemLine(k)}`).join("\n");
       const totalLine =
         sum.pickedKeys.length >= 2 && sum.total > 0
-          ? `\n▶ 선택 ${sum.pickedKeys.length}건 예상 합계: ${won(sum.total)}${sum.hasFrom ? "부터" : ""}${sum.hasAsk ? " (+문의 항목 별도)" : ""}`
+          ? `\n▶ 선택 ${sum.pickedKeys.length}건 예상 합계: ${won(sum.total)}${sum.hasFrom ? "부터" : ""}${sum.hasAsk ? " (+문의 항목 별도)" : ""}\n※ 여러 항목을 함께 수리하면 실제 견적은 합계보다 저렴해요. 문의 주세요.`
           : "";
       return `[${s.name}] ${m.name} ${state.tab.label} 견적\n${lines}${totalLine}\n(${D.vatNotice})\n※ ${D.disclaimer}\n${shareUrl()}`;
     }
@@ -330,9 +330,10 @@
           </ul>
 
           <div class="sum-box">
-            <span class="sum-box__label">${sum.count > 0 ? `선택 ${sum.count}건 예상 합계` : "예상 합계"}</span>
+            <span class="sum-box__label">${sum.count >= 2 ? `선택 ${sum.count}건 합계` : sum.count > 0 ? "선택 1건 예상 금액" : "예상 합계"}</span>
             <span class="sum-box__total">${totalDisplay}${sum.total > 0 ? `<small>${esc(D.vatNotice)}</small>` : ""}</span>
           </div>
+          ${sum.count >= 2 ? `<p class="multi-note">여러 항목을 함께 수리하면 <strong>실제 견적은 위 합계보다 저렴해요.</strong> 문의 주세요.</p>` : ""}
 
           <p class="notice"><strong>${esc(D.vatNotice)}</strong> · ${esc(D.disclaimer)}</p>
 
