@@ -99,6 +99,7 @@
     if (!backdrop || !body) return;
     body.innerHTML = html;
     if (onBind) onBind(body);
+    backdrop.classList.remove("is-closing");
     backdrop.hidden = false;
     document.body.classList.add("is-sheet-open");
     $("sheet-close")?.focus();
@@ -106,10 +107,14 @@
 
   function closeSheet() {
     const backdrop = $("sheet-backdrop");
-    if (!backdrop || backdrop.hidden) return;
-    backdrop.hidden = true;
+    if (!backdrop || backdrop.hidden || backdrop.classList.contains("is-closing")) return;
     document.body.classList.remove("is-sheet-open");
     activeSheetBoard = null;
+    // 아래로 내려가며 사라지는 모션 후 숨김 (움직임 줄이기 설정이면 바로 숨김)
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still) { backdrop.hidden = true; return; }
+    backdrop.classList.add("is-closing");
+    setTimeout(() => { backdrop.hidden = true; backdrop.classList.remove("is-closing"); }, 220);
   }
 
   // ---------- 단가표 보드 생성 ----------

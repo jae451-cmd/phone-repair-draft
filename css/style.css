@@ -1696,6 +1696,33 @@ h1, h2, h3 {
   box-shadow: var(--shadow-lg);
 }
 
+/* 열릴 때: 배경은 스르륵, 시트는 아래에서 위로 올라옴 / 닫힐 때: 반대로 */
+.sheet-backdrop:not([hidden]) {
+  animation: sheet-fade 0.22s ease-out;
+}
+
+.sheet-backdrop:not([hidden]) .sheet {
+  animation: sheet-up 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sheet-backdrop.is-closing {
+  animation: sheet-fade 0.2s ease-in reverse forwards;
+}
+
+.sheet-backdrop.is-closing .sheet {
+  animation: sheet-up 0.2s ease-in reverse forwards;
+}
+
+@keyframes sheet-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
 .sheet__bar {
   position: relative;
   display: flex;
