@@ -369,7 +369,8 @@
     function renderQuote(forceSheet) {
       const dock = q("dock");
       if (dock) {
-        dock.innerHTML = buildQuoteHtml();
+        // 시트 제목 id가 시트와 겹치지 않게 (같은 id 두 개 방지)
+        dock.innerHTML = buildQuoteHtml().replace(" id=\"sheet-model-title\"", "");
         bindQuoteEvents(dock);
       }
       if ((forceSheet || activeSheetBoard === api) && state.model && !isDesktop()) {
